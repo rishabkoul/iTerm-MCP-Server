@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server implementation for iTerm2 terminal integration. This server allows AI assistants to interact with iTerm2 terminals through the Model Context Protocol.
 
+<a href="https://glama.ai/mcp/servers/@rishabkoul/iTerm-MCP-Server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@rishabkoul/iTerm-MCP-Server/badge" alt="iTerm Server MCP server" />
+</a>
+
 ## Features
 
 - Create and manage iTerm2 terminal sessions
