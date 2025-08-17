@@ -10,6 +10,17 @@ import { promisify } from "node:util";
 const terminals = new Map();
 let terminalCounter = 0;
 
+// Helper function to escape strings for AppleScript
+function escapeForAppleScript(str) {
+  // Escape backslashes first, then quotes
+  return str
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/'/g, "\\'")
+    .replace(/\$/g, '\\$')
+    .replace(/`/g, '\\`');
+}
+
 // Helper function to execute AppleScript for iTerm
 async function executeITermScript(script) {
   const execPromise = promisify(exec);
@@ -123,10 +134,13 @@ server.tool(
     // Execute in both GUI and background process
     terminal.process.stdin.write(command + "\n");
 
+    // Escape the command for AppleScript
+    const escapedCommand = escapeForAppleScript(command);
+
     const script = `
       tell application "iTerm2"
         tell current session of current window
-          write text "${command.replace(/"/g, '\\"')}"
+          write text "${escapedCommand}"
         end tell
       end tell
     `;
